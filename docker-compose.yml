@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  mibazarproyecto: #nombre de la app establecida en application.properties
+    build: . #nombre de la carpeta donde esta el dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://mibazar-sv:3306/mibazar-db?createDataBaseIfNotExist=true&serverTimezone=UTC
+      DB_USER_NAME: root
+      DB_PASSWORD: 1234
+    restart: always
+    depends_on:
+      mibazar-sv:
+        condition: service_healthy
+  mibazar-sv: #Configuraciones de la bd dockerizada
+    image: mysql:8.0.33 #misma version que esta en el pom
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_PASSWORD: 1234
+      MYSQL_DATABASE: mibazar-db
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 10s
+      retries: 10

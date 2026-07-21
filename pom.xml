@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.nicodev</groupId>
 	<artifactId>MiBazarProyecto</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.1</version>
 	<name>MiBazarProyecto</name>
 	<description>Proyecto de sistema para un bazar utilizando Java y Spring Boot</description>
 	<url/>
@@ -53,6 +53,7 @@
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
+			<version>8.0.33</version>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
