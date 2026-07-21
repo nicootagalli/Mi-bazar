@@ -4,6 +4,17 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Logs y temporales ###
+*.log
+*.tmp
+
+### Sistema operativo ###
+Thumbs.db
+.DS_Store
+
+### Docker ###
+*.pid
+
 ### STS ###
 .apt_generated
 .classpath
